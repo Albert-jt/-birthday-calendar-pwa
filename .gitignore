@@ -1,0 +1,58 @@
+# 微信小程序文件
+app.js
+app.json
+app.wxss
+project.config.json
+sitemap.json
+pages/
+utils/
+
+# Python缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 运行时文件
+*.pid
+*.seed
+*.pid.lock
+
+# 配置文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 依赖目录
+node_modules/
+jspm_packages/
+
+# 测试文件
+coverage/
+.nyc_output
+
+# 构建输出
+dist/
+build/
+out/
+
+# 其他
+.null
+nul

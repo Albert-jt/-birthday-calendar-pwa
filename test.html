@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar App Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        code { background: #f8f9fa; padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Calendar App Test Page</h1>
+    
+    <div class="status info">
+        <h3>Server Information</h3>
+        <p><strong>Server IP:</strong> <code id="server-ip">Loading...</code></p>
+        <p><strong>Port:</strong> <code>8080</code></p>
+        <p><strong>Time:</strong> <span id="server-time">Loading...</span></p>
+    </div>
+    
+    <div class="status" id="connection-test">
+        <h3>Connection Test</h3>
+        <p>Testing connection to calendar app...</p>
+    </div>
+    
+    <div class="status info">
+        <h3>Access Links</h3>
+        <ul>
+            <li><a href="/calendar.html" target="_blank">Calendar App</a></li>
+            <li><a href="/manifest.json" target="_blank">PWA Manifest</a></li>
+            <li><a href="/sw.js" target="_blank">Service Worker</a></li>
+        </ul>
+    </div>
+    
+    <div class="status info">
+        <h3>Mobile Access Instructions</h3>
+        <ol>
+            <li>Ensure your phone is connected to the same Wi-Fi network</li>
+            <li>Open browser and go to: <code>http://10.181.223.223:8080/calendar.html</code></li>
+            <li>Look for "Add to Home Screen" option in browser menu</li>
+            <li>Install as PWA for offline use</li>
+        </ol>
+    </div>
+    
+    <script>
+        // Get server IP
+        fetch('/ip')
+            .then(r => r.text())
+            .then(ip => {
+                document.getElementById('server-ip').textContent = ip;
+            })
+            .catch(() => {
+                document.getElementById('server-ip').textContent = '10.181.223.223 (fallback)';
+            });
+        
+        // Update time
+        function updateTime() {
+            document.getElementById('server-time').textContent = new Date().toLocaleString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // Test calendar app connection
+        fetch('/calendar.html')
+            .then(response => {
+                const testDiv = document.getElementById('connection-test');
+                if (response.ok) {
+                    testDiv.className = 'status success';
+                    testDiv.innerHTML = '<h3>✓ Connection Test Passed</h3><p>Calendar app is accessible.</p>';
+                } else {
+                    testDiv.className = 'status error';
+                    testDiv.innerHTML = '<h3>✗ Connection Test Failed</h3><p>Status: ' + response.status + '</p>';
+                }
+            })
+            .catch(error => {
+                const testDiv = document.getElementById('connection-test');
+                testDiv.className = 'status error';
+                testDiv.innerHTML = '<h3>✗ Connection Test Failed</h3><p>Error: ' + error.message + '</p>';
+            });
+    </script>
+</body>
+</html>

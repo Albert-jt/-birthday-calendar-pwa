@@ -1,0 +1,37 @@
+{
+    "name": "生日日历 - 事件提醒",
+    "short_name": "生日日历",
+    "description": "生日提醒和日程管理日历应用，支持离线使用",
+    "start_url": "./calendar.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2196F3",
+    "orientation": "portrait-primary",
+    "scope": "./",
+    "lang": "zh-CN",
+    "categories": ["productivity", "lifestyle"],
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%232196F3' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>🎂</text></svg>",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%232196F3' width='100' height='100' rx='20'/><text y='.9em' x='50%' text-anchor='middle' font-size='60'>🎂</text></svg>",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "添加事件",
+            "url": "./calendar.html?action=add"
+        },
+        {
+            "name": "生日列表",
+            "url": "./calendar.html?tab=birthdays"
+        }
+    ]
+}
